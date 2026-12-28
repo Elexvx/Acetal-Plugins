@@ -1,0 +1,117 @@
+{
+  "formatVersion": 2,
+  "id": "minio-storage",
+  "name": "MinIO 对象存储",
+  "version": "1.0.0",
+  "sdkVersion": "1",
+  "entryClass": "com.lumira.plugins.miniostorage.MinioStoragePlugin",
+  "backend": "backend/plugin.jar",
+  "frontend": "frontend/plugin.js",
+  "dependencies": [
+    {
+      "id": "platform",
+      "version": "1.0.0"
+    },
+    {
+      "id": "files",
+      "version": "1.0.0"
+    }
+  ],
+  "permissions": [
+    "platform:minio-storage:access",
+    "platform:minio-storage:update",
+    "platform:minio-storage:test"
+  ],
+  "permissionGroups": [
+    {
+      "id": "minio-storage",
+      "title": "MinIO 对象存储",
+      "permissions": [
+        {
+          "code": "platform:minio-storage:access",
+          "label": "permissionPageAccess"
+        },
+        {
+          "code": "platform:minio-storage:update",
+          "label": "permissionUpdate"
+        },
+        {
+          "code": "platform:minio-storage:test",
+          "label": "permissionTestConnection"
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "minio-storage-settings",
+      "label": "MinIO 存储",
+      "permission": "platform:minio-storage:access",
+      "operations": {
+        "update": "platform:minio-storage:update",
+        "test": "platform:minio-storage:test"
+      },
+      "group": "content-management",
+      "order": 34,
+      "global": true
+    }
+  ],
+  "apiRules": [
+    {
+      "method": "GET",
+      "path": "/api/plugins/minio-storage/settings",
+      "authorities": [],
+      "allAuthorities": [
+        "platform:minio-storage:access"
+      ],
+      "global": true,
+      "publicAccess": false,
+      "pageReadOnly": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/plugins/minio-storage/settings",
+      "authorities": [],
+      "allAuthorities": [
+        "platform:minio-storage:access",
+        "platform:minio-storage:update"
+      ],
+      "global": true,
+      "publicAccess": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/plugins/minio-storage/test",
+      "authorities": [],
+      "allAuthorities": [
+        "platform:minio-storage:access",
+        "platform:minio-storage:test"
+      ],
+      "global": true,
+      "publicAccess": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/plugins/minio-storage/activate",
+      "authorities": [],
+      "allAuthorities": [
+        "platform:minio-storage:access",
+        "platform:minio-storage:update"
+      ],
+      "global": true,
+      "publicAccess": false
+    }
+  ],
+  "dataSets": [
+    {
+      "table": "plugin_minio_storage_settings",
+      "label": "MinIO 存储配置"
+    },
+    {
+      "table": "platform_secret",
+      "label": "MinIO 加密凭据",
+      "column": "secret_context",
+      "value": "plugin:minio-storage/credentials"
+    }
+  ]
+}

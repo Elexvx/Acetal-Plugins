@@ -1,0 +1,77 @@
+{
+  "formatVersion": 1,
+  "id": "delivery-console",
+  "name": "投递记录",
+  "version": "1.0.0",
+  "sdkVersion": "1",
+  "entryClass": "com.lumira.plugins.deliveryconsole.LumiraPlugin",
+  "backend": "backend/plugin.jar",
+  "frontend": "frontend/plugin.js",
+  "dependencies": [
+    {
+      "id": "platform",
+      "version": "1.0.0"
+    },
+    {
+      "id": "communication",
+      "version": "1.0.0"
+    }
+  ],
+  "permissions": [
+    "platform:mail-deliveries:access",
+    "platform:mail-deliveries:sms-access"
+  ],
+  "routes": [
+    {
+      "id": "mail-deliveries",
+      "label": "deliveryRecords",
+      "permission": "platform:mail-deliveries:access",
+      "operations": {
+        "smsAccess": "platform:mail-deliveries:sms-access"
+      },
+      "group": "communication",
+      "order": 40,
+      "global": true
+    }
+  ],
+  "apiRules": [
+    {
+      "method": "GET",
+      "path": "/api/platform/mail-deliveries",
+      "authorities": [
+        "platform:mail-deliveries:access"
+      ],
+      "publicAccess": false,
+      "global": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/platform/sms-deliveries",
+      "authorities": [
+        "platform:mail-deliveries:sms-access"
+      ],
+      "allAuthorities": [
+        "platform:mail-deliveries:access"
+      ],
+      "publicAccess": false,
+      "global": true
+    }
+  ],
+  "dataSets": [],
+  "permissionGroups": [
+    {
+      "id": "deliveries",
+      "title": "deliveryRecords",
+      "permissions": [
+        {
+          "code": "platform:mail-deliveries:access",
+          "label": "permissionPageAccess"
+        },
+        {
+          "code": "platform:mail-deliveries:sms-access",
+          "label": "permissionSmsDeliveriesAccess"
+        }
+      ]
+    }
+  ]
+}

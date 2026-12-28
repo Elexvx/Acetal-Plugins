@@ -1,0 +1,117 @@
+{
+  "formatVersion": 2,
+  "id": "aliyun-oss",
+  "name": "阿里云 OSS 存储",
+  "version": "1.0.0",
+  "sdkVersion": "1",
+  "entryClass": "com.lumira.plugins.aliyunoss.AliyunOssPlugin",
+  "backend": "backend/plugin.jar",
+  "frontend": "frontend/plugin.js",
+  "dependencies": [
+    {
+      "id": "platform",
+      "version": "1.0.0"
+    },
+    {
+      "id": "files",
+      "version": "1.0.0"
+    }
+  ],
+  "permissions": [
+    "platform:aliyun-oss:access",
+    "platform:aliyun-oss:update",
+    "platform:aliyun-oss:test"
+  ],
+  "permissionGroups": [
+    {
+      "id": "aliyun-oss",
+      "title": "阿里云 OSS 存储",
+      "permissions": [
+        {
+          "code": "platform:aliyun-oss:access",
+          "label": "permissionPageAccess"
+        },
+        {
+          "code": "platform:aliyun-oss:update",
+          "label": "permissionUpdate"
+        },
+        {
+          "code": "platform:aliyun-oss:test",
+          "label": "permissionTestConnection"
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "aliyun-oss-settings",
+      "label": "阿里云 OSS",
+      "permission": "platform:aliyun-oss:access",
+      "operations": {
+        "update": "platform:aliyun-oss:update",
+        "test": "platform:aliyun-oss:test"
+      },
+      "group": "content-management",
+      "order": 31,
+      "global": true
+    }
+  ],
+  "apiRules": [
+    {
+      "method": "GET",
+      "path": "/api/plugins/aliyun-oss/settings",
+      "authorities": [],
+      "allAuthorities": [
+        "platform:aliyun-oss:access"
+      ],
+      "global": true,
+      "publicAccess": false,
+      "pageReadOnly": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/plugins/aliyun-oss/settings",
+      "authorities": [],
+      "allAuthorities": [
+        "platform:aliyun-oss:access",
+        "platform:aliyun-oss:update"
+      ],
+      "global": true,
+      "publicAccess": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/plugins/aliyun-oss/test",
+      "authorities": [],
+      "allAuthorities": [
+        "platform:aliyun-oss:access",
+        "platform:aliyun-oss:test"
+      ],
+      "global": true,
+      "publicAccess": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/plugins/aliyun-oss/activate",
+      "authorities": [],
+      "allAuthorities": [
+        "platform:aliyun-oss:access",
+        "platform:aliyun-oss:update"
+      ],
+      "global": true,
+      "publicAccess": false
+    }
+  ],
+  "dataSets": [
+    {
+      "table": "plugin_aliyun_oss_settings",
+      "label": "阿里云 OSS 配置"
+    },
+    {
+      "table": "platform_secret",
+      "label": "阿里云 OSS 加密凭据",
+      "column": "secret_context",
+      "value": "plugin:aliyun-oss/credentials"
+    }
+  ]
+}

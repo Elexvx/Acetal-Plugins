@@ -1,0 +1,117 @@
+{
+  "formatVersion": 2,
+  "id": "tencent-cos",
+  "name": "腾讯云 COS 存储",
+  "version": "1.0.0",
+  "sdkVersion": "1",
+  "entryClass": "com.lumira.plugins.tencentcos.TencentCosPlugin",
+  "backend": "backend/plugin.jar",
+  "frontend": "frontend/plugin.js",
+  "dependencies": [
+    {
+      "id": "platform",
+      "version": "1.0.0"
+    },
+    {
+      "id": "files",
+      "version": "1.0.0"
+    }
+  ],
+  "permissions": [
+    "platform:tencent-cos:access",
+    "platform:tencent-cos:update",
+    "platform:tencent-cos:test"
+  ],
+  "permissionGroups": [
+    {
+      "id": "tencent-cos",
+      "title": "腾讯云 COS 存储",
+      "permissions": [
+        {
+          "code": "platform:tencent-cos:access",
+          "label": "permissionPageAccess"
+        },
+        {
+          "code": "platform:tencent-cos:update",
+          "label": "permissionUpdate"
+        },
+        {
+          "code": "platform:tencent-cos:test",
+          "label": "permissionTestConnection"
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "tencent-cos-settings",
+      "label": "腾讯云 COS",
+      "permission": "platform:tencent-cos:access",
+      "operations": {
+        "update": "platform:tencent-cos:update",
+        "test": "platform:tencent-cos:test"
+      },
+      "group": "content-management",
+      "order": 32,
+      "global": true
+    }
+  ],
+  "apiRules": [
+    {
+      "method": "GET",
+      "path": "/api/plugins/tencent-cos/settings",
+      "authorities": [],
+      "allAuthorities": [
+        "platform:tencent-cos:access"
+      ],
+      "global": true,
+      "publicAccess": false,
+      "pageReadOnly": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/plugins/tencent-cos/settings",
+      "authorities": [],
+      "allAuthorities": [
+        "platform:tencent-cos:access",
+        "platform:tencent-cos:update"
+      ],
+      "global": true,
+      "publicAccess": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/plugins/tencent-cos/test",
+      "authorities": [],
+      "allAuthorities": [
+        "platform:tencent-cos:access",
+        "platform:tencent-cos:test"
+      ],
+      "global": true,
+      "publicAccess": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/plugins/tencent-cos/activate",
+      "authorities": [],
+      "allAuthorities": [
+        "platform:tencent-cos:access",
+        "platform:tencent-cos:update"
+      ],
+      "global": true,
+      "publicAccess": false
+    }
+  ],
+  "dataSets": [
+    {
+      "table": "plugin_tencent_cos_settings",
+      "label": "腾讯云 COS 配置"
+    },
+    {
+      "table": "platform_secret",
+      "label": "腾讯云 COS 加密凭据",
+      "column": "secret_context",
+      "value": "plugin:tencent-cos/credentials"
+    }
+  ]
+}

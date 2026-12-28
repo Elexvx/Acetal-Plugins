@@ -1,0 +1,291 @@
+{
+  "formatVersion": 2,
+  "id": "feedback",
+  "name": "工单反馈",
+  "version": "1.0.15",
+  "sdkVersion": "1",
+  "entryClass": "com.lumira.platform.feedback.LumiraPlugin",
+  "backend": "backend/plugin.jar",
+  "frontend": "frontend/plugin.js",
+  "dependencies": [
+    {
+      "id": "platform",
+      "version": "1.0.0"
+    },
+    {
+      "id": "identity",
+      "version": "1.0.0"
+    },
+    {
+      "id": "files",
+      "version": "1.0.0"
+    },
+    {
+      "id": "dictionaries",
+      "version": "1.0.0"
+    }
+  ],
+  "permissions": [
+    "platform:feedback:access",
+    "platform:feedback:read",
+    "platform:feedback:create",
+    "platform:feedback:update",
+    "platform:feedback:reply"
+  ],
+  "permissionGroups": [
+    {
+      "id": "management",
+      "title": "pluginPermissionGroupFeedback",
+      "permissions": [
+        {
+          "code": "platform:feedback:access",
+          "label": "pluginPermissionFeedbackAccess"
+        },
+        {
+          "code": "platform:feedback:read",
+          "label": "pluginPermissionFeedbackRead"
+        },
+        {
+          "code": "platform:feedback:create",
+          "label": "pluginPermissionFeedbackCreate"
+        },
+        {
+          "code": "platform:feedback:update",
+          "label": "pluginPermissionFeedbackUpdate"
+        },
+        {
+          "code": "platform:feedback:reply",
+          "label": "pluginPermissionFeedbackReply"
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "feedback",
+      "label": "feedback",
+      "permission": "platform:feedback:access",
+      "operations": {
+        "read": "platform:feedback:read",
+        "create": "platform:feedback:create",
+        "update": "platform:feedback:update",
+        "reply": "platform:feedback:reply"
+      },
+      "scopedOperations": [
+        "read",
+        "create",
+        "update",
+        "reply"
+      ],
+      "group": "communication",
+      "order": 60,
+      "global": false
+    },
+    {
+      "id": "my-feedback",
+      "label": "myFeedback",
+      "permission": null,
+      "group": "overview",
+      "order": 35,
+      "global": false
+    }
+  ],
+  "apiRules": [
+    {
+      "method": "GET",
+      "path": "/api/feedback/manage",
+      "authorities": [],
+      "global": false,
+      "publicAccess": false,
+      "previewReadOnly": true,
+      "allAuthorities": [
+        "platform:feedback:access",
+        "platform:feedback:read"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/feedback/manage/*",
+      "authorities": [],
+      "global": false,
+      "publicAccess": false,
+      "previewReadOnly": true,
+      "allAuthorities": [
+        "platform:feedback:access",
+        "platform:feedback:read"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/api/feedback/manage/*",
+      "authorities": [
+        "platform:feedback:update",
+        "platform:feedback:reply"
+      ],
+      "global": false,
+      "publicAccess": false,
+      "allAuthorities": [
+        "platform:feedback:access",
+        "platform:feedback:read"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/feedback/images/*",
+      "authorities": [],
+      "global": false,
+      "publicAccess": false,
+      "previewReadOnly": true,
+      "allAuthorities": [
+        "platform:feedback:access",
+        "platform:feedback:read"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/feedback/manage/images/*",
+      "authorities": [],
+      "global": false,
+      "publicAccess": false,
+      "previewReadOnly": true,
+      "allAuthorities": [
+        "platform:feedback:access",
+        "platform:feedback:read"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/feedback/images",
+      "authorities": [],
+      "global": false,
+      "publicAccess": false,
+      "allAuthorities": [
+        "platform:feedback:access",
+        "platform:feedback:create"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/feedback",
+      "authorities": [],
+      "global": false,
+      "publicAccess": false,
+      "previewReadOnly": true,
+      "allAuthorities": [
+        "platform:feedback:access",
+        "platform:feedback:read"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/feedback/options",
+      "authorities": [
+        "platform:feedback:read",
+        "platform:feedback:create"
+      ],
+      "allAuthorities": [
+        "platform:feedback:access"
+      ],
+      "global": false,
+      "publicAccess": false,
+      "previewReadOnly": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/feedback/manage/options",
+      "authorities": [],
+      "allAuthorities": [
+        "platform:feedback:access",
+        "platform:feedback:read"
+      ],
+      "global": false,
+      "publicAccess": false,
+      "previewReadOnly": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/feedback/*",
+      "authorities": [],
+      "global": false,
+      "publicAccess": false,
+      "previewReadOnly": true,
+      "allAuthorities": [
+        "platform:feedback:access",
+        "platform:feedback:read"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/feedback",
+      "authorities": [],
+      "global": false,
+      "publicAccess": false,
+      "allAuthorities": [
+        "platform:feedback:access",
+        "platform:feedback:create"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/account/feedback",
+      "authorities": [],
+      "authenticatedOnly": true,
+      "global": false,
+      "publicAccess": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/account/feedback",
+      "authorities": [],
+      "authenticatedOnly": true,
+      "global": false,
+      "publicAccess": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/account/feedback/options",
+      "authorities": [],
+      "authenticatedOnly": true,
+      "global": false,
+      "publicAccess": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/account/feedback/images",
+      "authorities": [],
+      "authenticatedOnly": true,
+      "global": false,
+      "publicAccess": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/account/feedback/images/*",
+      "authorities": [],
+      "authenticatedOnly": true,
+      "global": false,
+      "publicAccess": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/account/feedback/*",
+      "authorities": [],
+      "authenticatedOnly": true,
+      "global": false,
+      "publicAccess": false
+    }
+  ],
+  "dataSets": [
+    {
+      "table": "platform_feedback_file",
+      "label": "pluginDataFeedbackFiles",
+      "column": null,
+      "value": null
+    },
+    {
+      "table": "platform_feedback",
+      "label": "pluginDataFeedback",
+      "column": null,
+      "value": null
+    }
+  ]
+}

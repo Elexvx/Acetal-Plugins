@@ -1,0 +1,103 @@
+{
+  "formatVersion": 2,
+  "id": "wechat-pay",
+  "name": "微信扫码支付",
+  "version": "1.1.0",
+  "sdkVersion": "1",
+  "entryClass": "com.lumira.plugins.wechatpay.WechatPayPlugin",
+  "backend": "backend/plugin.jar",
+  "frontend": "frontend/plugin.js",
+  "dependencies": [
+    {
+      "id": "platform",
+      "version": "1.0.0"
+    },
+    {
+      "id": "payment-core",
+      "version": "1.1.0"
+    }
+  ],
+  "permissions": [
+    "platform:wechat-pay:settings-access",
+    "platform:wechat-pay:settings-update"
+  ],
+  "permissionGroups": [
+    {
+      "id": "administration",
+      "title": "pluginPermissionGroupPaymentCore",
+      "permissions": [
+        {
+          "code": "platform:wechat-pay:settings-access",
+          "label": "pluginPermissionWechatSettingsAccess"
+        },
+        {
+          "code": "platform:wechat-pay:settings-update",
+          "label": "pluginPermissionWechatPaySettingsUpdate"
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "wechat-pay-settings",
+      "label": "wechatPay",
+      "permission": "platform:wechat-pay:settings-access",
+      "operations": {
+        "update": "platform:wechat-pay:settings-update"
+      },
+      "group": "payments",
+      "order": 40,
+      "global": true
+    }
+  ],
+  "apiRules": [
+    {
+      "method": "GET",
+      "path": "/api/plugins/wechat-pay/settings",
+      "authorities": [],
+      "allAuthorities": [
+        "platform:wechat-pay:settings-access"
+      ],
+      "global": true,
+      "publicAccess": false,
+      "pageReadOnly": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/plugins/wechat-pay/settings",
+      "authorities": [],
+      "allAuthorities": [
+        "platform:wechat-pay:settings-access",
+        "platform:wechat-pay:settings-update"
+      ],
+      "global": true,
+      "publicAccess": false
+    }
+  ],
+  "dataSets": [
+    {
+      "table": "plugin_payment_core_order",
+      "label": "微信支付订单",
+      "column": "provider_id",
+      "value": "wechat-pay"
+    },
+    {
+      "table": "plugin_payment_core_settings_history",
+      "label": "微信支付配置历史",
+      "column": "provider_id",
+      "value": "wechat-pay"
+    },
+    {
+      "table": "plugin_payment_core_settings",
+      "label": "微信支付配置",
+      "column": "provider_id",
+      "value": "wechat-pay"
+    },
+    {
+      "table": "platform_secret",
+      "label": "微信支付加密凭据",
+      "column": "secret_context",
+      "value": "plugin:payment-core/wechat-pay"
+    }
+  ]
+}

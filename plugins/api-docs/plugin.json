@@ -1,0 +1,57 @@
+{
+  "formatVersion": 1,
+  "id": "api-docs",
+  "name": "接口文档",
+  "version": "1.0.0",
+  "sdkVersion": "1",
+  "entryClass": "com.lumira.plugins.apidocs.LumiraPlugin",
+  "backend": "backend/plugin.jar",
+  "frontend": "frontend/plugin.js",
+  "dependencies": [
+    {
+      "id": "platform",
+      "version": "1.0.0"
+    },
+    {
+      "id": "identity",
+      "version": "1.0.0"
+    }
+  ],
+  "permissions": [
+    "platform:api-docs:access"
+  ],
+  "routes": [
+    {
+      "id": "api-docs",
+      "label": "apiDocs",
+      "permission": "platform:api-docs:access",
+      "group": "operations",
+      "order": 20,
+      "global": true
+    }
+  ],
+  "apiRules": [
+    {
+      "method": "GET",
+      "path": "/api/platform/api-docs",
+      "authorities": [
+        "platform:api-docs:access"
+      ],
+      "global": true,
+      "publicAccess": false
+    }
+  ],
+  "dataSets": [],
+  "permissionGroups": [
+    {
+      "id": "operations",
+      "title": "operationsCenter",
+      "permissions": [
+        {
+          "code": "platform:api-docs:access",
+          "label": "permissionPageAccess"
+        }
+      ]
+    }
+  ]
+}

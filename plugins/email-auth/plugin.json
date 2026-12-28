@@ -1,0 +1,28 @@
+{
+  "formatVersion": 1,
+  "id": "email-auth",
+  "name": "邮箱验证码认证",
+  "description": "提供邮箱验证码登录与账号邮箱绑定验证能力，依赖邮箱渠道配置。",
+  "version": "1.0.0",
+  "sdkVersion": "2",
+  "entryClass": "com.lumira.plugins.emailauth.LumiraPlugin",
+  "backend": "backend/plugin.jar",
+  "frontend": "frontend/plugin.js",
+  "dependencies": [
+    {
+      "id": "identity",
+      "version": "1.0.0"
+    },
+    {
+      "id": "settings",
+      "version": "1.0.0"
+    },
+    {
+      "id": "smtp-settings",
+      "version": "1.0.0"
+    }
+  ],
+  "permissions": [],
+  "routes": [],
+  "apiRules": []
+}

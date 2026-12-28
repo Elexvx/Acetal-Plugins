@@ -1,0 +1,91 @@
+{
+  "formatVersion": 1,
+  "id": "wechat-auth",
+  "name": "微信认证",
+  "description": "提供微信扫码登录、账号微信绑定与微信开放平台配置。",
+  "version": "1.0.0",
+  "sdkVersion": "2",
+  "entryClass": "com.lumira.plugins.wechatauth.LumiraPlugin",
+  "backend": "backend/plugin.jar",
+  "frontend": "frontend/plugin.js",
+  "dependencies": [
+    {
+      "id": "identity",
+      "version": "1.0.0"
+    },
+    {
+      "id": "settings",
+      "version": "1.0.0"
+    }
+  ],
+  "permissions": [
+    "platform:security:wechat-access",
+    "platform:security:wechat-update"
+  ],
+  "routes": [
+    {
+      "id": "wechat",
+      "label": "wechatSettings",
+      "permission": "platform:security:wechat-access",
+      "group": "user-management",
+      "order": 64,
+      "global": true,
+      "operations": {
+        "update": "platform:security:wechat-update"
+      }
+    }
+  ],
+  "apiRules": [
+    {
+      "method": "GET",
+      "path": "/api/platform/settings/wechat",
+      "authorities": [],
+      "allAuthorities": [
+        "platform:security:wechat-access"
+      ],
+      "authorityScopes": {
+        "platform:security:wechat-access": "global"
+      },
+      "publicAccess": false,
+      "previewReadOnly": true,
+      "global": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/platform/settings/wechat",
+      "authorities": [
+        "platform:security:wechat-update"
+      ],
+      "allAuthorities": [
+        "platform:security:wechat-access"
+      ],
+      "authorityScopes": {
+        "platform:security:wechat-access": "global",
+        "platform:security:wechat-update": "global"
+      },
+      "publicAccess": false,
+      "previewReadOnly": false,
+      "global": false
+    }
+  ],
+  "dataSets": [],
+  "permissionGroups": [
+    {
+      "id": "wechat-auth",
+      "title": "wechatSettings",
+      "permissions": [
+        {
+          "code": "platform:security:wechat-access",
+          "label": "permissionWechatAccess"
+        },
+        {
+          "code": "platform:security:wechat-update",
+          "label": "permissionWechatUpdate",
+          "requires": [
+            "platform:security:wechat-access"
+          ]
+        }
+      ]
+    }
+  ]
+}

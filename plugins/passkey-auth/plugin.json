@@ -1,0 +1,136 @@
+{
+  "formatVersion": 1,
+  "id": "passkey-auth",
+  "name": "通行密钥认证",
+  "description": "提供 WebAuthn / Passkey 无密码登录与通行密钥策略配置。",
+  "version": "1.0.0",
+  "sdkVersion": "2",
+  "entryClass": "com.lumira.plugins.passkeyauth.LumiraPlugin",
+  "backend": "backend/plugin.jar",
+  "frontend": "frontend/plugin.js",
+  "dependencies": [
+    {
+      "id": "identity",
+      "version": "1.0.0"
+    },
+    {
+      "id": "settings",
+      "version": "1.0.0"
+    }
+  ],
+  "permissions": [
+    "platform:security:passkey-access",
+    "platform:security:passkey-update"
+  ],
+  "routes": [
+    {
+      "id": "passkey",
+      "label": "passkeySettings",
+      "permission": "platform:security:passkey-access",
+      "group": "user-management",
+      "order": 62,
+      "global": true,
+      "operations": {
+        "update": "platform:security:passkey-update"
+      }
+    }
+  ],
+  "apiRules": [
+    {
+      "method": "GET",
+      "path": "/api/platform/settings/passkey",
+      "authorities": [],
+      "allAuthorities": [
+        "platform:security:passkey-access"
+      ],
+      "authorityScopes": {
+        "platform:security:passkey-access": "global"
+      },
+      "publicAccess": false,
+      "previewReadOnly": true,
+      "global": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/platform/settings/passkey",
+      "authorities": [
+        "platform:security:passkey-update"
+      ],
+      "allAuthorities": [
+        "platform:security:passkey-access"
+      ],
+      "authorityScopes": {
+        "platform:security:passkey-access": "global",
+        "platform:security:passkey-update": "global"
+      },
+      "publicAccess": false,
+      "previewReadOnly": false,
+      "global": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/platform/settings/passkey/history",
+      "authorities": [],
+      "allAuthorities": [
+        "platform:security:passkey-access"
+      ],
+      "authorityScopes": {
+        "platform:security:passkey-access": "global"
+      },
+      "publicAccess": false,
+      "previewReadOnly": true,
+      "global": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/platform/settings/passkey/history/{version}",
+      "authorities": [],
+      "allAuthorities": [
+        "platform:security:passkey-access"
+      ],
+      "authorityScopes": {
+        "platform:security:passkey-access": "global"
+      },
+      "publicAccess": false,
+      "previewReadOnly": true,
+      "global": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/platform/settings/passkey/rollback",
+      "authorities": [
+        "platform:security:passkey-update"
+      ],
+      "allAuthorities": [
+        "platform:security:passkey-access"
+      ],
+      "authorityScopes": {
+        "platform:security:passkey-access": "global",
+        "platform:security:passkey-update": "global"
+      },
+      "publicAccess": false,
+      "previewReadOnly": false,
+      "global": false
+    }
+  ],
+  "dataSets": [],
+  "permissionGroups": [
+    {
+      "id": "passkey-auth",
+      "title": "passkeySettings",
+      "permissions": [
+        {
+          "code": "platform:security:passkey-access",
+          "label": "permissionPasskeyAccess"
+        },
+        {
+          "code": "platform:security:passkey-update",
+          "label": "permissionPasskeyUpdate",
+          "requires": [
+            "platform:security:passkey-access"
+          ]
+        }
+      ]
+    }
+  ]
+}

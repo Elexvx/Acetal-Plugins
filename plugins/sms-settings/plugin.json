@@ -1,0 +1,155 @@
+{
+  "formatVersion": 1,
+  "id": "sms-settings",
+  "name": "短信渠道配置",
+  "version": "1.0.0",
+  "sdkVersion": "2",
+  "entryClass": "com.lumira.plugins.smssettings.LumiraPlugin",
+  "backend": "backend/plugin.jar",
+  "frontend": "frontend/plugin.js",
+  "dependencies": [
+    {
+      "id": "settings",
+      "version": "1.0.0"
+    },
+    {
+      "id": "communication",
+      "version": "1.0.0"
+    }
+  ],
+  "permissions": [
+    "platform:sms:access",
+    "platform:sms:update",
+    "platform:sms:test"
+  ],
+  "routes": [
+    {
+      "id": "sms",
+      "label": "smsSettings",
+      "permission": "platform:sms:access",
+      "group": "communication",
+      "order": 30,
+      "global": true,
+      "operations": {
+        "update": "platform:sms:update",
+        "test": "platform:sms:test"
+      }
+    }
+  ],
+  "apiRules": [
+    {
+      "method": "GET",
+      "path": "/api/platform/settings/sms",
+      "authorities": [],
+      "allAuthorities": [
+        "platform:sms:access"
+      ],
+      "authorityScopes": {
+        "platform:sms:access": "global"
+      },
+      "global": false,
+      "publicAccess": false,
+      "previewReadOnly": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/platform/settings/sms",
+      "authorities": [
+        "platform:sms:update"
+      ],
+      "allAuthorities": [
+        "platform:sms:access"
+      ],
+      "authorityScopes": {
+        "platform:sms:access": "global",
+        "platform:sms:update": "global"
+      },
+      "global": false,
+      "publicAccess": false,
+      "previewReadOnly": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/platform/settings/sms/test",
+      "authorities": [
+        "platform:sms:test"
+      ],
+      "allAuthorities": [
+        "platform:sms:access"
+      ],
+      "authorityScopes": {
+        "platform:sms:access": "global",
+        "platform:sms:test": "global"
+      },
+      "global": false,
+      "publicAccess": false,
+      "previewReadOnly": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/platform/settings/sms/history",
+      "authorities": [],
+      "allAuthorities": [
+        "platform:sms:access"
+      ],
+      "authorityScopes": {
+        "platform:sms:access": "global"
+      },
+      "global": false,
+      "publicAccess": false,
+      "previewReadOnly": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/platform/settings/sms/history/{version}",
+      "authorities": [],
+      "allAuthorities": [
+        "platform:sms:access"
+      ],
+      "authorityScopes": {
+        "platform:sms:access": "global"
+      },
+      "global": false,
+      "publicAccess": false,
+      "previewReadOnly": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/platform/settings/sms/rollback",
+      "authorities": [
+        "platform:sms:update"
+      ],
+      "allAuthorities": [
+        "platform:sms:access"
+      ],
+      "authorityScopes": {
+        "platform:sms:access": "global",
+        "platform:sms:update": "global"
+      },
+      "global": false,
+      "publicAccess": false,
+      "previewReadOnly": false
+    }
+  ],
+  "dataSets": [],
+  "permissionGroups": [
+    {
+      "id": "sms",
+      "title": "smsSettings",
+      "permissions": [
+        {
+          "code": "platform:sms:access",
+          "label": "permissionPageAccess"
+        },
+        {
+          "code": "platform:sms:update",
+          "label": "permissionUpdate"
+        },
+        {
+          "code": "platform:sms:test",
+          "label": "permissionTestConnection"
+        }
+      ]
+    }
+  ]
+}

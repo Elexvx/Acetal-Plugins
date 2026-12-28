@@ -1,0 +1,117 @@
+{
+  "formatVersion": 2,
+  "id": "aws-s3",
+  "name": "AWS S3 存储",
+  "version": "1.0.0",
+  "sdkVersion": "1",
+  "entryClass": "com.lumira.plugins.awss3.AwsS3Plugin",
+  "backend": "backend/plugin.jar",
+  "frontend": "frontend/plugin.js",
+  "dependencies": [
+    {
+      "id": "platform",
+      "version": "1.0.0"
+    },
+    {
+      "id": "files",
+      "version": "1.0.0"
+    }
+  ],
+  "permissions": [
+    "platform:aws-s3:access",
+    "platform:aws-s3:update",
+    "platform:aws-s3:test"
+  ],
+  "permissionGroups": [
+    {
+      "id": "aws-s3",
+      "title": "AWS S3 存储",
+      "permissions": [
+        {
+          "code": "platform:aws-s3:access",
+          "label": "permissionPageAccess"
+        },
+        {
+          "code": "platform:aws-s3:update",
+          "label": "permissionUpdate"
+        },
+        {
+          "code": "platform:aws-s3:test",
+          "label": "permissionTestConnection"
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "aws-s3-settings",
+      "label": "AWS S3",
+      "permission": "platform:aws-s3:access",
+      "operations": {
+        "update": "platform:aws-s3:update",
+        "test": "platform:aws-s3:test"
+      },
+      "group": "content-management",
+      "order": 33,
+      "global": true
+    }
+  ],
+  "apiRules": [
+    {
+      "method": "GET",
+      "path": "/api/plugins/aws-s3/settings",
+      "authorities": [],
+      "allAuthorities": [
+        "platform:aws-s3:access"
+      ],
+      "global": true,
+      "publicAccess": false,
+      "pageReadOnly": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/plugins/aws-s3/settings",
+      "authorities": [],
+      "allAuthorities": [
+        "platform:aws-s3:access",
+        "platform:aws-s3:update"
+      ],
+      "global": true,
+      "publicAccess": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/plugins/aws-s3/test",
+      "authorities": [],
+      "allAuthorities": [
+        "platform:aws-s3:access",
+        "platform:aws-s3:test"
+      ],
+      "global": true,
+      "publicAccess": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/plugins/aws-s3/activate",
+      "authorities": [],
+      "allAuthorities": [
+        "platform:aws-s3:access",
+        "platform:aws-s3:update"
+      ],
+      "global": true,
+      "publicAccess": false
+    }
+  ],
+  "dataSets": [
+    {
+      "table": "plugin_aws_s3_settings",
+      "label": "AWS S3 配置"
+    },
+    {
+      "table": "platform_secret",
+      "label": "AWS S3 加密凭据",
+      "column": "secret_context",
+      "value": "plugin:aws-s3/credentials"
+    }
+  ]
+}

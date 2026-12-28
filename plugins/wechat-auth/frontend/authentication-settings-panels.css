@@ -1,0 +1,40 @@
+.auth-config-form {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+}
+
+.auth-config-form .auth-config-fields {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+.auth-config-form .auth-config-fields > .ant-form-item {
+  min-width: 0;
+}
+
+.auth-config-form .auth-config-fields > .ant-alert {
+  margin-block-end: 16px;
+}
+
+.auth-config-form .auth-config-fields .ant-input,
+.auth-config-form .auth-config-fields .ant-input-affix-wrapper,
+.auth-config-form .auth-config-fields .ant-input-number,
+.auth-config-form .auth-config-fields .ant-select {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+}
+
+.auth-config-form .auth-config-note {
+  max-width: 100%;
+  margin: 0 0 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.auth-config-form .auth-config-actions {
+  margin-block-start: 20px;
+}

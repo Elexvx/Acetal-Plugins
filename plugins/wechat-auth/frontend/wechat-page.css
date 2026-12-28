@@ -1,0 +1,15 @@
+.auth-config-form.wechat-settings-form .wechat-enable-row.ant-form-item {
+  width: 100%;
+  max-width: none;
+}
+
+.auth-config-form.wechat-settings-form .wechat-ready {
+  margin-block-end: 16px;
+}
+
+.auth-config-form.wechat-settings-form .wechat-secret-status {
+  max-width: 100%;
+  margin-inline-end: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

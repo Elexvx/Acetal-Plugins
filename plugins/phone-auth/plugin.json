@@ -1,0 +1,28 @@
+{
+  "formatVersion": 1,
+  "id": "phone-auth",
+  "name": "手机号验证码认证",
+  "description": "提供手机短信验证码登录与账号手机号绑定验证能力，依赖短信渠道配置。",
+  "version": "1.0.0",
+  "sdkVersion": "2",
+  "entryClass": "com.lumira.plugins.phoneauth.LumiraPlugin",
+  "backend": "backend/plugin.jar",
+  "frontend": "frontend/plugin.js",
+  "dependencies": [
+    {
+      "id": "identity",
+      "version": "1.0.0"
+    },
+    {
+      "id": "settings",
+      "version": "1.0.0"
+    },
+    {
+      "id": "sms-settings",
+      "version": "1.0.0"
+    }
+  ],
+  "permissions": [],
+  "routes": [],
+  "apiRules": []
+}

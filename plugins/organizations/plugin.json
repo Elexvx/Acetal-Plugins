@@ -1,0 +1,193 @@
+{
+  "formatVersion": 1,
+  "id": "organizations",
+  "name": "组织管理",
+  "version": "1.0.0",
+  "sdkVersion": "2",
+  "entryClass": "com.lumira.plugins.organizations.LumiraPlugin",
+  "backend": "backend/plugin.jar",
+  "frontend": "frontend/plugin.js",
+  "dependencies": [
+    {
+      "id": "identity",
+      "version": "1.0.0"
+    },
+    {
+      "id": "platform",
+      "version": "1.0.0"
+    }
+  ],
+  "permissions": [
+    "platform:organizations:access",
+    "platform:organizations:create",
+    "platform:organizations:update",
+    "platform:organizations:delete"
+  ],
+  "permissionGroups": [
+    {
+      "id": "organizations",
+      "title": "organizations",
+      "permissions": [
+        {
+          "code": "platform:organizations:access",
+          "label": "permissionPageAccess"
+        },
+        {
+          "code": "platform:organizations:create",
+          "label": "permissionCreate"
+        },
+        {
+          "code": "platform:organizations:update",
+          "label": "permissionUpdate"
+        },
+        {
+          "code": "platform:organizations:delete",
+          "label": "permissionDelete"
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "organizations",
+      "label": "organizations",
+      "permission": "platform:organizations:access",
+      "operations": {
+        "create": "platform:organizations:create",
+        "update": "platform:organizations:update",
+        "delete": "platform:organizations:delete"
+      },
+      "scopedOperations": [],
+      "group": "user-management",
+      "order": 40,
+      "global": false
+    }
+  ],
+  "apiRules": [
+    {
+      "method": "GET",
+      "path": "/api/platform/organizations",
+      "authorities": [],
+      "allAuthorities": [
+        "platform:organizations:access"
+      ],
+      "authorityScopes": {
+        "platform:organizations:access": "scoped"
+      },
+      "publicAccess": false,
+      "previewReadOnly": true,
+      "global": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/platform/organizations",
+      "authorities": [
+        "platform:organizations:create"
+      ],
+      "allAuthorities": [
+        "platform:organizations:access"
+      ],
+      "authorityScopes": {
+        "platform:organizations:access": "scoped",
+        "platform:organizations:create": "global"
+      },
+      "publicAccess": false,
+      "previewReadOnly": false,
+      "global": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/platform/organizations/{id}/ancestors",
+      "authorities": [],
+      "allAuthorities": [
+        "platform:organizations:access"
+      ],
+      "authorityScopes": {
+        "platform:organizations:access": "scoped"
+      },
+      "publicAccess": false,
+      "previewReadOnly": true,
+      "global": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/platform/organizations/{id}",
+      "authorities": [],
+      "allAuthorities": [
+        "platform:organizations:access"
+      ],
+      "authorityScopes": {
+        "platform:organizations:access": "scoped"
+      },
+      "publicAccess": false,
+      "previewReadOnly": true,
+      "global": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/platform/organizations/{id}",
+      "authorities": [
+        "platform:organizations:update"
+      ],
+      "allAuthorities": [
+        "platform:organizations:access"
+      ],
+      "authorityScopes": {
+        "platform:organizations:access": "scoped",
+        "platform:organizations:update": "global"
+      },
+      "publicAccess": false,
+      "previewReadOnly": false,
+      "global": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/platform/organizations/{id}",
+      "authorities": [
+        "platform:organizations:delete"
+      ],
+      "allAuthorities": [
+        "platform:organizations:access"
+      ],
+      "authorityScopes": {
+        "platform:organizations:access": "scoped",
+        "platform:organizations:delete": "global"
+      },
+      "publicAccess": false,
+      "previewReadOnly": false,
+      "global": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/platform/users/{id}/organizations",
+      "authorities": [],
+      "allAuthorities": [
+        "platform:users:access"
+      ],
+      "authorityScopes": {
+        "platform:users:access": "scoped"
+      },
+      "publicAccess": false,
+      "previewReadOnly": false,
+      "global": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/platform/users/{id}/organizations",
+      "authorities": [
+        "platform:users:assign-organizations"
+      ],
+      "allAuthorities": [
+        "platform:users:access"
+      ],
+      "authorityScopes": {
+        "platform:users:access": "scoped",
+        "platform:users:assign-organizations": "scoped"
+      },
+      "publicAccess": false,
+      "previewReadOnly": false,
+      "global": false
+    }
+  ],
+  "dataSets": []
+}

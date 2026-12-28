@@ -1,0 +1,155 @@
+{
+  "formatVersion": 1,
+  "id": "smtp-settings",
+  "name": "邮箱渠道配置",
+  "version": "1.0.0",
+  "sdkVersion": "2",
+  "entryClass": "com.lumira.plugins.smtpsettings.LumiraPlugin",
+  "backend": "backend/plugin.jar",
+  "frontend": "frontend/plugin.js",
+  "dependencies": [
+    {
+      "id": "settings",
+      "version": "1.0.0"
+    },
+    {
+      "id": "communication",
+      "version": "1.0.0"
+    }
+  ],
+  "permissions": [
+    "platform:smtp:access",
+    "platform:smtp:update",
+    "platform:smtp:test"
+  ],
+  "routes": [
+    {
+      "id": "smtp",
+      "label": "smtpSettings",
+      "permission": "platform:smtp:access",
+      "group": "communication",
+      "order": 25,
+      "global": true,
+      "operations": {
+        "update": "platform:smtp:update",
+        "test": "platform:smtp:test"
+      }
+    }
+  ],
+  "apiRules": [
+    {
+      "method": "GET",
+      "path": "/api/platform/settings/smtp",
+      "authorities": [],
+      "allAuthorities": [
+        "platform:smtp:access"
+      ],
+      "authorityScopes": {
+        "platform:smtp:access": "global"
+      },
+      "global": false,
+      "publicAccess": false,
+      "previewReadOnly": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/platform/settings/smtp",
+      "authorities": [
+        "platform:smtp:update"
+      ],
+      "allAuthorities": [
+        "platform:smtp:access"
+      ],
+      "authorityScopes": {
+        "platform:smtp:access": "global",
+        "platform:smtp:update": "global"
+      },
+      "global": false,
+      "publicAccess": false,
+      "previewReadOnly": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/platform/settings/smtp/test",
+      "authorities": [
+        "platform:smtp:test"
+      ],
+      "allAuthorities": [
+        "platform:smtp:access"
+      ],
+      "authorityScopes": {
+        "platform:smtp:access": "global",
+        "platform:smtp:test": "global"
+      },
+      "global": false,
+      "publicAccess": false,
+      "previewReadOnly": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/platform/settings/smtp/history",
+      "authorities": [],
+      "allAuthorities": [
+        "platform:smtp:access"
+      ],
+      "authorityScopes": {
+        "platform:smtp:access": "global"
+      },
+      "global": false,
+      "publicAccess": false,
+      "previewReadOnly": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/platform/settings/smtp/history/{version}",
+      "authorities": [],
+      "allAuthorities": [
+        "platform:smtp:access"
+      ],
+      "authorityScopes": {
+        "platform:smtp:access": "global"
+      },
+      "global": false,
+      "publicAccess": false,
+      "previewReadOnly": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/platform/settings/smtp/rollback",
+      "authorities": [
+        "platform:smtp:update"
+      ],
+      "allAuthorities": [
+        "platform:smtp:access"
+      ],
+      "authorityScopes": {
+        "platform:smtp:access": "global",
+        "platform:smtp:update": "global"
+      },
+      "global": false,
+      "publicAccess": false,
+      "previewReadOnly": false
+    }
+  ],
+  "dataSets": [],
+  "permissionGroups": [
+    {
+      "id": "smtp",
+      "title": "smtpSettings",
+      "permissions": [
+        {
+          "code": "platform:smtp:access",
+          "label": "permissionPageAccess"
+        },
+        {
+          "code": "platform:smtp:update",
+          "label": "permissionUpdate"
+        },
+        {
+          "code": "platform:smtp:test",
+          "label": "permissionTestConnection"
+        }
+      ]
+    }
+  ]
+}

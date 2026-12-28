@@ -1,0 +1,74 @@
+name: plugin-marketplace
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "plugins/**"
+      - "scripts/build-plugins.mjs"
+      - "scripts/build-plugin-marketplace.mjs"
+      - ".github/workflows/plugin-marketplace.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: plugin-marketplace
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      MARKETPLACE_TAG: plugin-marketplace
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.33.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ">=26.15.1 <27"
+          cache: pnpm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+          cache: maven
+      - name: Install workspace dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Build optional plugin packages
+        run: node scripts/build-plugins.mjs --no-host
+      - name: Build flat GitHub Releases marketplace catalog
+        env:
+          LUMIRA_MARKETPLACE_SIGNING_PRIVATE_KEY: ${{ secrets.LUMIRA_MARKETPLACE_SIGNING_PRIVATE_KEY }}
+        run: node scripts/build-plugin-marketplace.mjs --flat --out dist/plugin-marketplace-release
+      - name: Publish catalog and plugin archives to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          RELEASE_DIR="dist/plugin-marketplace-release"
+          TAG="$MARKETPLACE_TAG"
+          NOTES="Automated Lumira optional plugin marketplace release (${GITHUB_SHA::7}). Point LUMIRA_PLUGINS_MARKETPLACE_URL to the catalog.json asset URL of this release."
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" \
+              --title "Lumira Plugin Marketplace" \
+              --notes "$NOTES" \
+              --target "$GITHUB_SHA" \
+              "$RELEASE_DIR"/*
+          else
+            gh release edit "$TAG" \
+              --title "Lumira Plugin Marketplace" \
+              --notes "$NOTES" \
+              --target "$GITHUB_SHA"
+            gh release upload "$TAG" "$RELEASE_DIR"/* --clobber
+            # Prune stale assets that are no longer in the latest catalog bundle
+            EXISTING_ASSETS=$(gh release view "$TAG" --json assets --jq '.assets[].name')
+            for asset in $EXISTING_ASSETS; do
+              if [ ! -f "$RELEASE_DIR/$asset" ]; then
+                gh release delete-asset "$TAG" "$asset" --yes
+              fi
+            done
+          fi
