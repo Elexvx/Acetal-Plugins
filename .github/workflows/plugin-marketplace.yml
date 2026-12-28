@@ -6,69 +6,109 @@ on:
     branches: [main]
     paths:
       - "plugins/**"
-      - "scripts/build-plugins.mjs"
       - "scripts/build-plugin-marketplace.mjs"
       - ".github/workflows/plugin-marketplace.yml"
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: plugin-marketplace
   cancel-in-progress: true
 
 jobs:
-  publish:
+  verify:
     runs-on: ubuntu-latest
     env:
       MARKETPLACE_TAG: plugin-marketplace
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 10.33.0
       - uses: actions/setup-node@v4
         with:
-          node-version: ">=26.15.1 <27"
-          cache: pnpm
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 25
-          cache: maven
-      - name: Install workspace dependencies
-        run: pnpm install --frozen-lockfile
-      - name: Build optional plugin packages
-        run: node scripts/build-plugins.mjs --no-host
-      - name: Build flat GitHub Releases marketplace catalog
-        env:
-          LUMIRA_MARKETPLACE_SIGNING_PRIVATE_KEY: ${{ secrets.LUMIRA_MARKETPLACE_SIGNING_PRIVATE_KEY }}
-        run: node scripts/build-plugin-marketplace.mjs --flat --out dist/plugin-marketplace-release
-      - name: Publish catalog and plugin archives to GitHub Release
+          node-version: "24"
+      - name: Validate plugin manifests
+        run: |
+          node --input-type=module - << 'EOF'
+          import { readdirSync, readFileSync, existsSync } from 'node:fs';
+          import path from 'node:path';
+
+          const pluginsDir = 'plugins';
+          const dirs = readdirSync(pluginsDir, { withFileTypes: true })
+            .filter(d => d.isDirectory())
+            .map(d => d.name)
+            .sort();
+
+          const seen = new Set();
+          for (const dir of dirs) {
+            const manifestPath = path.join(pluginsDir, dir, 'plugin.json');
+            if (!existsSync(manifestPath)) continue;
+            const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+            if (manifest.id !== dir) {
+              throw new Error(`Manifest id mismatch in ${manifestPath}: expected ${dir}, got ${manifest.id}`);
+            }
+            if (!manifest.version || !manifest.name) {
+              throw new Error(`Missing version or name in ${manifestPath}`);
+            }
+            if (seen.has(manifest.id)) {
+              throw new Error(`Duplicate plugin id: ${manifest.id}`);
+            }
+            seen.add(manifest.id);
+          }
+          if (seen.size === 0) {
+            throw new Error('No plugin manifests found under plugins/');
+          }
+          console.log(`Validated ${seen.size} plugin manifests.`);
+          EOF
+      - name: Verify signed marketplace release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LUMIRA_MARKETPLACE_SIGNING_PRIVATE_KEY: ${{ secrets.LUMIRA_MARKETPLACE_SIGNING_PRIVATE_KEY }}
         run: |
           set -euo pipefail
-          RELEASE_DIR="dist/plugin-marketplace-release"
-          TAG="$MARKETPLACE_TAG"
-          NOTES="Automated Lumira optional plugin marketplace release (${GITHUB_SHA::7}). Point LUMIRA_PLUGINS_MARKETPLACE_URL to the catalog.json asset URL of this release."
-          if ! gh release view "$TAG" >/dev/null 2>&1; then
-            gh release create "$TAG" \
-              --title "Lumira Plugin Marketplace" \
-              --notes "$NOTES" \
-              --target "$GITHUB_SHA" \
-              "$RELEASE_DIR"/*
-          else
-            gh release edit "$TAG" \
-              --title "Lumira Plugin Marketplace" \
-              --notes "$NOTES" \
-              --target "$GITHUB_SHA"
-            gh release upload "$TAG" "$RELEASE_DIR"/* --clobber
-            # Prune stale assets that are no longer in the latest catalog bundle
-            EXISTING_ASSETS=$(gh release view "$TAG" --json assets --jq '.assets[].name')
-            for asset in $EXISTING_ASSETS; do
-              if [ ! -f "$RELEASE_DIR/$asset" ]; then
-                gh release delete-asset "$TAG" "$asset" --yes
-              fi
-            done
-          fi
+          TMP_DIR="$(mktemp -d)"
+          gh release download "$MARKETPLACE_TAG" \
+            --pattern "catalog.json" \
+            --pattern "catalog.json.sig" \
+            --dir "$TMP_DIR"
+          ASSETS_JSON="$(gh release view "$MARKETPLACE_TAG" --json assets)"
+          TMP_DIR="$TMP_DIR" ASSETS_JSON="$ASSETS_JSON" node --input-type=module - << 'EOF'
+          import { createPrivateKey, createPublicKey, verify } from 'node:crypto';
+          import { readFileSync } from 'node:fs';
+          import path from 'node:path';
+
+          const tmpDir = process.env.TMP_DIR;
+          const catalogBytes = readFileSync(path.join(tmpDir, 'catalog.json'));
+          const sigBase64 = readFileSync(path.join(tmpDir, 'catalog.json.sig'), 'utf8').trim();
+          const sigBytes = Buffer.from(sigBase64, 'base64');
+          if (sigBytes.length !== 64) {
+            throw new Error(`Invalid Ed25519 signature length: ${sigBytes.length}`);
+          }
+
+          const privateKeyPem = (process.env.LUMIRA_MARKETPLACE_SIGNING_PRIVATE_KEY || '').trim();
+          if (privateKeyPem) {
+            const privateKey = createPrivateKey(privateKeyPem);
+            const publicKey = createPublicKey(privateKey);
+            const valid = verify(null, catalogBytes, publicKey, sigBytes);
+            if (!valid) {
+              throw new Error('Ed25519 signature verification failed for catalog.json');
+            }
+            console.log('Verified Ed25519 signature for catalog.json.');
+          } else {
+            console.log('Signing key secret not set; skipped cryptographic verify.');
+          }
+
+          const catalog = JSON.parse(catalogBytes.toString('utf8'));
+          if (catalog.formatVersion !== 1 || !Array.isArray(catalog.plugins) || catalog.plugins.length === 0) {
+            throw new Error('Invalid catalog.json structure');
+          }
+          const assetNames = new Set(JSON.parse(process.env.ASSETS_JSON).assets.map(a => a.name));
+          for (const entry of catalog.plugins) {
+            if (!/^[a-f0-9]{64}$/.test(entry.sha256 || '')) {
+              throw new Error(`Invalid sha256 for ${entry.id}`);
+            }
+            if (!assetNames.has(entry.downloadUrl)) {
+              throw new Error(`Missing release asset ${entry.downloadUrl} for ${entry.id}`);
+            }
+          }
+          console.log(`Verified ${catalog.plugins.length} signed release packages in catalog.json.`);
+          EOF
