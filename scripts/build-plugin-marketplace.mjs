@@ -77,7 +77,7 @@ export function buildPluginMarketplace({
   for (const id of entries) {
     const pluginDir = path.join(pluginRoot, id);
     const manifest = JSON.parse(readFileSync(path.join(pluginDir, 'plugin.json'), 'utf8'));
-    const archiveName = `${manifest.id}-${manifest.version}.lumira-plugin.zip`;
+    const archiveName = `${manifest.id}-${manifest.version}.acetal-plugin.zip`;
     const sourceArchive = path.join(pluginDir, 'dist', archiveName);
     if (!existsSync(sourceArchive)) {
       throw new Error(`Missing built plugin archive: ${sourceArchive} (run pnpm plugins:build first)`);
@@ -151,7 +151,7 @@ function serveMarketplace(directory, port) {
   server.listen(port, '127.0.0.1', () => {
     process.stdout.write(
       `Plugin marketplace serving ${resolvedRoot}\n`
-      + `Set LUMIRA_PLUGINS_MARKETPLACE_URL=http://127.0.0.1:${port}/catalog.json\n`,
+      + `Set ACETAL_PLUGINS_MARKETPLACE_URL=http://127.0.0.1:${port}/catalog.json\n`,
     );
   });
 }
@@ -163,7 +163,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   let includeCore = false;
   let includeCluster = false;
   let flat = false;
-  let signingPrivateKey = process.env.LUMIRA_MARKETPLACE_SIGNING_PRIVATE_KEY || '';
+  let signingPrivateKey = process.env.ACETAL_MARKETPLACE_SIGNING_PRIVATE_KEY || '';
   let serve = false;
   let port = 8787;
 

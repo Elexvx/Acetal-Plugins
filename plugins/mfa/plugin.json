@@ -4,7 +4,7 @@
   "name": "二次认证与验证器",
   "version": "1.0.11",
   "sdkVersion": "1",
-  "entryClass": "com.lumira.platform.mfa.LumiraPlugin",
+  "entryClass": "com.acetal.platform.mfa.AcetalPlugin",
   "backend": "backend/plugin.jar",
   "frontend": "frontend/plugin.js",
   "dependencies": [

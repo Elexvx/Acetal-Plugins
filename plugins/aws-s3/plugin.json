@@ -4,7 +4,7 @@
   "name": "AWS S3 存储",
   "version": "1.0.0",
   "sdkVersion": "1",
-  "entryClass": "com.lumira.plugins.awss3.AwsS3Plugin",
+  "entryClass": "com.acetal.plugins.awss3.AwsS3Plugin",
   "backend": "backend/plugin.jar",
   "frontend": "frontend/plugin.js",
   "dependencies": [

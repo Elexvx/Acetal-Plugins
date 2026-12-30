@@ -12,7 +12,7 @@ const meta: ObjectStorageProviderMeta = {
   endpointExtraZh: "填写阿里云 OSS 地域端点（不含 Bucket 名称），例如 https://oss-cn-hangzhou.aliyuncs.com 或内网端点。",
   endpointExtraEn: "Enter the Aliyun OSS regional endpoint without bucket name, e.g. https://oss-cn-hangzhou.aliyuncs.com.",
   regionPlaceholder: "cn-hangzhou",
-  bucketPlaceholder: "my-lumira-oss-bucket",
+  bucketPlaceholder: "my-acetal-oss-bucket",
   accessKeyLabelZh: "AccessKey ID",
   accessKeyLabelEn: "AccessKey ID",
   secretKeyLabelZh: "AccessKey Secret",

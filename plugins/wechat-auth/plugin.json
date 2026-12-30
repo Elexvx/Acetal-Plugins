@@ -5,7 +5,7 @@
   "description": "提供微信扫码登录、账号微信绑定与微信开放平台配置。",
   "version": "1.0.0",
   "sdkVersion": "2",
-  "entryClass": "com.lumira.plugins.wechatauth.LumiraPlugin",
+  "entryClass": "com.acetal.plugins.wechatauth.AcetalPlugin",
   "backend": "backend/plugin.jar",
   "frontend": "frontend/plugin.js",
   "dependencies": [

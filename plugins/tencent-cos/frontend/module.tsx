@@ -12,7 +12,7 @@ const meta: ObjectStorageProviderMeta = {
   endpointExtraZh: "填写腾讯云 COS 地域端点（不含 Bucket 名称），例如 https://cos.ap-guangzhou.myqcloud.com；Bucket 请填完整名称（含 APPID 后缀）。",
   endpointExtraEn: "Enter the Tencent COS regional endpoint without bucket name, e.g. https://cos.ap-guangzhou.myqcloud.com (include APPID suffix in Bucket).",
   regionPlaceholder: "ap-guangzhou",
-  bucketPlaceholder: "lumira-files-1250000000",
+  bucketPlaceholder: "acetal-files-1250000000",
   accessKeyLabelZh: "SecretId",
   accessKeyLabelEn: "SecretId",
   secretKeyLabelZh: "SecretKey",

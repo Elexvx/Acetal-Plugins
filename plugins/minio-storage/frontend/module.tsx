@@ -12,7 +12,7 @@ const meta: ObjectStorageProviderMeta = {
   endpointExtraZh: "填写 MinIO API 端点地址（默认 9000 端口，非 Console 管理端口），例如 https://minio.example.com:9000。",
   endpointExtraEn: "Enter the MinIO S3 API endpoint (typically port 9000, not the web console port).",
   regionPlaceholder: "us-east-1",
-  bucketPlaceholder: "lumira-files",
+  bucketPlaceholder: "acetal-files",
   accessKeyLabelZh: "Access Key（Root / Service Account）",
   accessKeyLabelEn: "Access Key",
   secretKeyLabelZh: "Secret Key",

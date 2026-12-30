@@ -4,7 +4,7 @@
   "name": "集群运行时",
   "version": "1.3.0",
   "sdkVersion": "1",
-  "entryClass": "com.lumira.plugins.clusterruntime.ClusterRuntimePlugin",
+  "entryClass": "com.acetal.plugins.clusterruntime.ClusterRuntimePlugin",
   "backend": "backend/plugin.jar",
   "frontend": "frontend/plugin.js",
   "dependencies": [

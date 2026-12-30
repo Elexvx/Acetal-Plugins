@@ -62,7 +62,7 @@ export function archiveChatConversation(history: ChatHistory, sessionKey: string
 }
 
 export function chatHistoryStorageKey(owner: string): string {
-  return `lumira-next.ai-history.v1.${encodeURIComponent(owner)}`;
+  return `acetal.ai-history.v1.${encodeURIComponent(owner)}`;
 }
 
 /** Format only the saved transcript; callers must deliberately invoke sharing or copying. */

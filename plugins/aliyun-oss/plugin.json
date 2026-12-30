@@ -4,7 +4,7 @@
   "name": "阿里云 OSS 存储",
   "version": "1.0.0",
   "sdkVersion": "1",
-  "entryClass": "com.lumira.plugins.aliyunoss.AliyunOssPlugin",
+  "entryClass": "com.acetal.plugins.aliyunoss.AliyunOssPlugin",
   "backend": "backend/plugin.jar",
   "frontend": "frontend/plugin.js",
   "dependencies": [

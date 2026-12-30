@@ -4,7 +4,7 @@
   "name": "我的文件",
   "version": "1.0.0",
   "sdkVersion": "2",
-  "entryClass": "com.lumira.plugins.personalfiles.LumiraPlugin",
+  "entryClass": "com.acetal.plugins.personalfiles.AcetalPlugin",
   "backend": "backend/plugin.jar",
   "frontend": "frontend/plugin.js",
   "dependencies": [

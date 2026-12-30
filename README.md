@@ -1,11 +1,11 @@
-# Lumira Plugins
+# Acetal Plugins
 
-[![Marketplace CI](https://github.com/Elexvx/lumira-plugins/actions/workflows/plugin-marketplace.yml/badge.svg)](https://github.com/Elexvx/lumira-plugins/actions/workflows/plugin-marketplace.yml)
-[![Release](https://img.shields.io/github/v/release/Elexvx/lumira-plugins?label=marketplace&color=0ea5e9)](https://github.com/Elexvx/lumira-plugins/releases/tag/plugin-marketplace)
+[![Marketplace CI](https://github.com/Elexvx/Acetal-Plugins/actions/workflows/plugin-marketplace.yml/badge.svg)](https://github.com/Elexvx/Acetal-Plugins/actions/workflows/plugin-marketplace.yml)
+[![Release](https://img.shields.io/github/v/release/Elexvx/Acetal-Plugins?label=marketplace&color=0ea5e9)](https://github.com/Elexvx/Acetal-Plugins/releases/tag/plugin-marketplace)
 ![Signature](https://img.shields.io/badge/signature-Ed25519%20%2B%20SHA--256-16a34a)
 ![Plugins](https://img.shields.io/badge/plugins-29%20extensions-6366f1)
 
-Lumira 官方独立可选插件仓库与签名应用市场。主系统保持微内核架构（仅内置 5 个 L0 核心控制台），其余 29 个扩展插件全部托管在本仓库，支持在 Lumira 后台按需下载、热插拔安装与依赖自动解析。
+Acetal 官方独立可选插件仓库与签名应用市场。主系统保持微内核架构（仅内置 5 个 L0 核心控制台），其余 29 个扩展插件全部托管在本仓库，支持在 Acetal 后台按需下载、热插拔安装与依赖自动解析。
 
 ---
 
@@ -84,20 +84,20 @@ Lumira 官方独立可选插件仓库与签名应用市场。主系统保持微�
 
 ## 安全与防篡改机制
 
-- **目录签名校验（Ed25519）**：Release 中的 `catalog.json` 附带离线签名文件 `catalog.json.sig`，Lumira 服务端拉取目录前强制使用固定公钥验签，防止中间人或仓库异常篡改目录。
-- **插件包完整性校验（SHA-256）**：下载每个 `*.lumira-plugin.zip` 后，强制比对实际字节哈希与已签名 `catalog.json` 中记录的 `sha256`，不一致立即拒绝导入。
+- **目录签名校验（Ed25519）**：Release 中的 `catalog.json` 附带离线签名文件 `catalog.json.sig`，Acetal 服务端拉取目录前强制使用固定公钥验签，防止中间人或仓库异常篡改目录。
+- **插件包完整性校验（SHA-256）**：下载每个 `*.acetal-plugin.zip` 后，强制比对实际字节哈希与已签名 `catalog.json` 中记录的 `sha256`，不一致立即拒绝导入。
 - **网络与 SSRF 防护**：宿主端仅允许 HTTPS 远程市场地址，并拦截内网、回环及云元数据 IP 与跨源恶意重定向。
 - **CI 持续验签**：每次提交自动校验全部 `plugin.json` 清单，并对线上 `plugin-marketplace` Release 执行 Ed25519 验签与资产完整性检查。
 
 ## 宿主系统对接配置
 
-在 Lumira 主系统的 `application.yml` 中配置本仓库作为远程应用市场：
+在 Acetal 主系统的 `application.yml` 中配置本仓库作为远程应用市场：
 
 ```yaml
-lumira:
+acetal:
   plugins:
     marketplace:
-      github-repo: elexvx/lumira-plugins
+      github-repo: Elexvx/Acetal-Plugins
       github-release-tag: plugin-marketplace
       github-catalog-asset: catalog.json
       require-signature: true

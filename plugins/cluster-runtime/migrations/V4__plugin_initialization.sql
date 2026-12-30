@@ -117,7 +117,7 @@ BEGIN
         DELETE FROM plugin_cluster_runtime_node_capability WHERE node_id=OLD.node_id;
         RETURN OLD;
     END IF;
-    declared := CASE WHEN current_setting('lumira.cluster_protocol',true)='1' THEN 1 ELSE 0 END;
+    declared := CASE WHEN current_setting('acetal.cluster_protocol',true)='1' THEN 1 ELSE 0 END;
     IF enabled AND declared<>1 THEN
         RAISE EXCEPTION 'pluginClusterProtocolUnsupported' USING ERRCODE='55000';
     END IF;
@@ -257,7 +257,7 @@ BEGIN
     IF EXISTS(SELECT 1 FROM plugin_cluster_runtime_node_revocation WHERE node_id=NEW.node_id) THEN
         RAISE EXCEPTION 'pluginClusterNodeRetired' USING ERRCODE='55000';
     END IF;
-    declared := CASE current_setting('lumira.cluster_protocol',true) WHEN '2' THEN 2 WHEN '1' THEN 1 ELSE 0 END;
+    declared := CASE current_setting('acetal.cluster_protocol',true) WHEN '2' THEN 2 WHEN '1' THEN 1 ELSE 0 END;
     IF enabled AND declared<>2 THEN
         RAISE EXCEPTION 'pluginClusterProtocolUnsupported' USING ERRCODE='55000';
     END IF;

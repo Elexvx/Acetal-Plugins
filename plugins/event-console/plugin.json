@@ -4,7 +4,7 @@
   "name": "事件管理",
   "version": "1.0.0",
   "sdkVersion": "1",
-  "entryClass": "com.lumira.plugins.eventconsole.LumiraPlugin",
+  "entryClass": "com.acetal.plugins.eventconsole.AcetalPlugin",
   "backend": "backend/plugin.jar",
   "frontend": "frontend/plugin.js",
   "dependencies": [

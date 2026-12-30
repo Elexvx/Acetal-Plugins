@@ -4,7 +4,7 @@
   "name": "腾讯云 COS 存储",
   "version": "1.0.0",
   "sdkVersion": "1",
-  "entryClass": "com.lumira.plugins.tencentcos.TencentCosPlugin",
+  "entryClass": "com.acetal.plugins.tencentcos.TencentCosPlugin",
   "backend": "backend/plugin.jar",
   "frontend": "frontend/plugin.js",
   "dependencies": [

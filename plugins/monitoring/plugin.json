@@ -4,7 +4,7 @@
   "name": "运行监控",
   "version": "1.0.0",
   "sdkVersion": "1",
-  "entryClass": "com.lumira.platform.monitoring.LumiraPlugin",
+  "entryClass": "com.acetal.platform.monitoring.AcetalPlugin",
   "backend": "backend/plugin.jar",
   "frontend": "frontend/plugin.js",
   "dependencies": [

@@ -4,7 +4,7 @@
   "name": "投递记录",
   "version": "1.0.0",
   "sdkVersion": "1",
-  "entryClass": "com.lumira.plugins.deliveryconsole.LumiraPlugin",
+  "entryClass": "com.acetal.plugins.deliveryconsole.AcetalPlugin",
   "backend": "backend/plugin.jar",
   "frontend": "frontend/plugin.js",
   "dependencies": [

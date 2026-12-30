@@ -4,7 +4,7 @@
   "name": "支付核心与订单",
   "version": "1.1.0",
   "sdkVersion": "1",
-  "entryClass": "com.lumira.plugins.paymentcore.PaymentCorePlugin",
+  "entryClass": "com.acetal.plugins.paymentcore.PaymentCorePlugin",
   "backend": "backend/plugin.jar",
   "frontend": "frontend/plugin.js",
   "dependencies": [

@@ -6,7 +6,7 @@ import subprocess
 import time
 import uuid
 
-assert re.fullmatch(r"lumira_qa_journal_[a-f0-9]{12}", os.environ["PGDATABASE"])
+assert re.fullmatch(r"acetal_qa_journal_[a-f0-9]{12}", os.environ["PGDATABASE"])
 assert os.environ["PGHOST"] == "127.0.0.1"
 command = [os.environ["PSQL_BIN"], "-X", "-q", "-At", "-v", "ON_ERROR_STOP=1"]
 

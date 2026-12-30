@@ -4,7 +4,7 @@
   "name": "支付宝扫码支付",
   "version": "1.1.0",
   "sdkVersion": "1",
-  "entryClass": "com.lumira.plugins.alipaypay.LumiraPlugin",
+  "entryClass": "com.acetal.plugins.alipaypay.AcetalPlugin",
   "backend": "backend/plugin.jar",
   "frontend": "frontend/plugin.js",
   "dependencies": [

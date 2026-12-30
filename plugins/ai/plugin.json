@@ -4,7 +4,7 @@
   "name": "AI 工作台",
   "version": "1.0.0",
   "sdkVersion": "2",
-  "entryClass": "com.lumira.platform.ai.LumiraPlugin",
+  "entryClass": "com.acetal.platform.ai.AcetalPlugin",
   "backend": "backend/plugin.jar",
   "frontend": "frontend/plugin.js",
   "dependencies": [

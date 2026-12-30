@@ -379,7 +379,7 @@ function FeedbackRichTextPreview({ html, selfService = false }: { html: string |
             credentials: "same-origin",
             cache: "no-store",
             signal: controller.signal,
-            headers: { "X-Lumira-Authorization-Context-Revision": revision },
+            headers: { "X-Acetal-Authorization-Context-Revision": revision },
           });
           if (!response.ok || response.headers.get("Content-Type")?.split(";", 1)[0] !== "image/png") {
             image.remove();

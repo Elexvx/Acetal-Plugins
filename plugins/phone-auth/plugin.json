@@ -5,7 +5,7 @@
   "description": "提供手机短信验证码登录与账号手机号绑定验证能力，依赖短信渠道配置。",
   "version": "1.0.0",
   "sdkVersion": "2",
-  "entryClass": "com.lumira.plugins.phoneauth.LumiraPlugin",
+  "entryClass": "com.acetal.plugins.phoneauth.AcetalPlugin",
   "backend": "backend/plugin.jar",
   "frontend": "frontend/plugin.js",
   "dependencies": [

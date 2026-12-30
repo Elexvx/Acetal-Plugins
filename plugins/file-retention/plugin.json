@@ -4,7 +4,7 @@
   "name": "文件保留策略",
   "version": "1.0.0",
   "sdkVersion": "2",
-  "entryClass": "com.lumira.plugins.fileretention.LumiraPlugin",
+  "entryClass": "com.acetal.plugins.fileretention.AcetalPlugin",
   "backend": "backend/plugin.jar",
   "frontend": "frontend/plugin.js",
   "dependencies": [

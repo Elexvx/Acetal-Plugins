@@ -5,7 +5,7 @@
   "description": "提供邮箱验证码登录与账号邮箱绑定验证能力，依赖邮箱渠道配置。",
   "version": "1.0.0",
   "sdkVersion": "2",
-  "entryClass": "com.lumira.plugins.emailauth.LumiraPlugin",
+  "entryClass": "com.acetal.plugins.emailauth.AcetalPlugin",
   "backend": "backend/plugin.jar",
   "frontend": "frontend/plugin.js",
   "dependencies": [

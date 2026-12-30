@@ -4,7 +4,7 @@
   "name": "弥散渐变头像",
   "version": "1.0.1",
   "sdkVersion": "1",
-  "entryClass": "com.lumira.plugins.diffuseavatar.LumiraPlugin",
+  "entryClass": "com.acetal.plugins.diffuseavatar.AcetalPlugin",
   "backend": "backend/plugin.jar",
   "frontend": "frontend/plugin.js",
   "dependencies": [

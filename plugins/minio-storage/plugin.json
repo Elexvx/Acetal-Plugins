@@ -4,7 +4,7 @@
   "name": "MinIO 对象存储",
   "version": "1.0.0",
   "sdkVersion": "1",
-  "entryClass": "com.lumira.plugins.miniostorage.MinioStoragePlugin",
+  "entryClass": "com.acetal.plugins.miniostorage.MinioStoragePlugin",
   "backend": "backend/plugin.jar",
   "frontend": "frontend/plugin.js",
   "dependencies": [

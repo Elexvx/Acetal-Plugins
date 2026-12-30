@@ -5,7 +5,7 @@
   "description": "提供 WebAuthn / Passkey 无密码登录与通行密钥策略配置。",
   "version": "1.0.0",
   "sdkVersion": "2",
-  "entryClass": "com.lumira.plugins.passkeyauth.LumiraPlugin",
+  "entryClass": "com.acetal.plugins.passkeyauth.AcetalPlugin",
   "backend": "backend/plugin.jar",
   "frontend": "frontend/plugin.js",
   "dependencies": [

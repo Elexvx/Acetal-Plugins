@@ -5,7 +5,7 @@
   "description": "维护敏感词词库与内容审核拦截策略，保障平台文本合规。",
   "version": "1.0.11",
   "sdkVersion": "1",
-  "entryClass": "com.lumira.platform.sensitive.LumiraPlugin",
+  "entryClass": "com.acetal.platform.sensitive.AcetalPlugin",
   "backend": "backend/plugin.jar",
   "frontend": "frontend/plugin.js",
   "dependencies": [

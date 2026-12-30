@@ -4,7 +4,7 @@
   "name": "站内通知",
   "version": "1.0.0",
   "sdkVersion": "1",
-  "entryClass": "com.lumira.platform.notifications.LumiraPlugin",
+  "entryClass": "com.acetal.platform.notifications.AcetalPlugin",
   "backend": "backend/plugin.jar",
   "frontend": "frontend/plugin.js",
   "dependencies": [

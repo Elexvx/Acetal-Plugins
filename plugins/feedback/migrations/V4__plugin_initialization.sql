@@ -86,7 +86,7 @@ BEGIN
     -- Capture role and direct grants before changing READ or retiring READ_ALL. In particular,
     -- this keeps an ALL-scope UPDATE/REPLY grant from being confused with a broad legacy READ
     -- when both occupied the same role.
-    CREATE TEMPORARY TABLE lumira_feedback_v4_role_snapshot ON COMMIT DROP AS
+    CREATE TEMPORARY TABLE acetal_feedback_v4_role_snapshot ON COMMIT DROP AS
     SELECT grants.role_id, grants.authority, role.data_scope, role.enabled AS role_enabled
       FROM platform_role_authority grants
       JOIN platform_role role ON role.id = grants.role_id
@@ -95,7 +95,7 @@ BEGIN
                feedback_update, feedback_reply
            );
 
-    CREATE TEMPORARY TABLE lumira_feedback_v4_direct_snapshot ON COMMIT DROP AS
+    CREATE TEMPORARY TABLE acetal_feedback_v4_direct_snapshot ON COMMIT DROP AS
     SELECT grants.user_id, grants.authority
       FROM platform_authority grants
      WHERE grants.authority IN (
@@ -103,14 +103,14 @@ BEGIN
                feedback_update, feedback_reply
            );
 
-    CREATE TEMPORARY TABLE lumira_feedback_v4_read_users (
+    CREATE TEMPORARY TABLE acetal_feedback_v4_read_users (
         user_id uuid PRIMARY KEY
     ) ON COMMIT DROP;
 
     -- Only accounts that already had both effective page access and effective ordinary READ
     -- receive the supplemental SELF role. This snapshot is taken before global action grants
     -- below add READ, so action-only users never gain a page permission from this role.
-    INSERT INTO lumira_feedback_v4_read_users(user_id)
+    INSERT INTO acetal_feedback_v4_read_users(user_id)
     SELECT DISTINCT effective_read.user_id
       FROM platform_effective_authority effective_read
       JOIN platform_effective_authority effective_access
@@ -118,13 +118,13 @@ BEGIN
        AND effective_access.authority = feedback_access
      WHERE effective_read.authority = feedback_read;
 
-    CREATE TEMPORARY TABLE lumira_feedback_v4_affected_role (
+    CREATE TEMPORARY TABLE acetal_feedback_v4_affected_role (
         role_id uuid PRIMARY KEY
     ) ON COMMIT DROP;
-    CREATE TEMPORARY TABLE lumira_feedback_v4_affected_user (
+    CREATE TEMPORARY TABLE acetal_feedback_v4_affected_user (
         user_id uuid PRIMARY KEY
     ) ON COMMIT DROP;
-    CREATE TEMPORARY TABLE lumira_feedback_v4_generated_role (
+    CREATE TEMPORARY TABLE acetal_feedback_v4_generated_role (
         user_id uuid PRIMARY KEY,
         role_id uuid NOT NULL UNIQUE
     ) ON COMMIT DROP;
@@ -148,7 +148,7 @@ BEGIN
            END,
            'ROLE',
            source.role_id
-      FROM lumira_feedback_v4_role_snapshot source
+      FROM acetal_feedback_v4_role_snapshot source
     ON CONFLICT DO NOTHING;
 
     INSERT INTO platform_permission_migration_archive(
@@ -160,7 +160,7 @@ BEGIN
                WHEN source.authority = feedback_access THEN feedback_access
                WHEN source.authority = feedback_read
                     AND EXISTS (
-                        SELECT 1 FROM lumira_feedback_v4_read_users eligible
+                        SELECT 1 FROM acetal_feedback_v4_read_users eligible
                          WHERE eligible.user_id = source.user_id
                     ) THEN feedback_read
                WHEN source.authority = feedback_read_all THEN feedback_read
@@ -169,7 +169,7 @@ BEGIN
            END,
            'USER',
            source.user_id
-      FROM lumira_feedback_v4_direct_snapshot source
+      FROM acetal_feedback_v4_direct_snapshot source
     ON CONFLICT DO NOTHING;
 
     -- Record the implicit ordinary read preserved by a globally effective legacy action.
@@ -177,12 +177,12 @@ BEGIN
         source_authority, logical_authority, normalized_authority, principal_kind, principal_id
     )
     SELECT source.authority, feedback_read, feedback_read, 'ROLE', source.role_id
-      FROM lumira_feedback_v4_role_snapshot source
+      FROM acetal_feedback_v4_role_snapshot source
      WHERE source.authority IN (feedback_read_all, feedback_update, feedback_reply)
        AND source.data_scope = 'ALL'
     UNION ALL
     SELECT source.authority, feedback_read, feedback_read, 'USER', source.user_id
-      FROM lumira_feedback_v4_direct_snapshot source
+      FROM acetal_feedback_v4_direct_snapshot source
      WHERE source.authority IN (feedback_read_all, feedback_update, feedback_reply)
     ON CONFLICT DO NOTHING;
 
@@ -195,7 +195,7 @@ BEGIN
 
     WITH removed AS (
         DELETE FROM platform_role_authority grants
-         USING lumira_feedback_v4_role_snapshot source
+         USING acetal_feedback_v4_role_snapshot source
          WHERE grants.role_id = source.role_id
            AND grants.authority = source.authority
            AND (
@@ -206,19 +206,19 @@ BEGIN
            )
         RETURNING grants.role_id
     )
-    INSERT INTO lumira_feedback_v4_affected_role(role_id)
+    INSERT INTO acetal_feedback_v4_affected_role(role_id)
     SELECT DISTINCT removed.role_id FROM removed
     ON CONFLICT DO NOTHING;
 
     WITH removed AS (
         DELETE FROM platform_authority grants
-         USING lumira_feedback_v4_direct_snapshot source
+         USING acetal_feedback_v4_direct_snapshot source
          WHERE grants.user_id = source.user_id
            AND grants.authority = source.authority
            AND source.authority IN (feedback_read, feedback_read_all)
         RETURNING grants.user_id
     )
-    INSERT INTO lumira_feedback_v4_affected_user(user_id)
+    INSERT INTO acetal_feedback_v4_affected_user(user_id)
     SELECT DISTINCT removed.user_id FROM removed
     ON CONFLICT DO NOTHING;
 
@@ -228,32 +228,32 @@ BEGIN
     WITH added AS (
         INSERT INTO platform_role_authority(role_id, authority)
         SELECT DISTINCT source.role_id, feedback_read
-          FROM lumira_feedback_v4_role_snapshot source
+          FROM acetal_feedback_v4_role_snapshot source
          WHERE source.data_scope = 'ALL'
            AND source.authority IN (feedback_read_all, feedback_update, feedback_reply)
         ON CONFLICT DO NOTHING
         RETURNING role_id
     )
-    INSERT INTO lumira_feedback_v4_affected_role(role_id)
+    INSERT INTO acetal_feedback_v4_affected_role(role_id)
     SELECT DISTINCT added.role_id FROM added
     ON CONFLICT DO NOTHING;
 
     WITH added AS (
         INSERT INTO platform_authority(user_id, authority)
         SELECT DISTINCT source.user_id, feedback_read
-          FROM lumira_feedback_v4_direct_snapshot source
+          FROM acetal_feedback_v4_direct_snapshot source
          WHERE source.authority IN (feedback_read_all, feedback_update, feedback_reply)
         ON CONFLICT DO NOTHING
         RETURNING user_id
     )
-    INSERT INTO lumira_feedback_v4_affected_user(user_id)
+    INSERT INTO acetal_feedback_v4_affected_user(user_id)
     SELECT DISTINCT added.user_id FROM added
     ON CONFLICT DO NOTHING;
 
     -- A surviving SELF READ or an ALL/direct READ materialized from a global legacy action
     -- already includes the owner's record. Do not add a second SELF grant that could survive when
     -- the original read source is later revoked.
-    DELETE FROM lumira_feedback_v4_read_users eligible
+    DELETE FROM acetal_feedback_v4_read_users eligible
      WHERE EXISTS (
          SELECT 1
            FROM platform_effective_authority remaining_read
@@ -265,7 +265,7 @@ BEGIN
     -- READ; the account keeps page authorization through its existing ACCESS source.
     IF EXISTS (
         SELECT 1
-          FROM lumira_feedback_v4_read_users eligible
+          FROM acetal_feedback_v4_read_users eligible
           JOIN platform_role existing
             ON existing.code = 'migrated-feedback-read-' || replace(eligible.user_id::text, '-', '')
     ) THEN
@@ -279,56 +279,56 @@ BEGIN
                'Migrated feedback read ' || substr(eligible.user_id::text, 1, 8),
                true,
                'SELF'
-          FROM lumira_feedback_v4_read_users eligible
+          FROM acetal_feedback_v4_read_users eligible
         RETURNING id
     )
-    INSERT INTO lumira_feedback_v4_affected_role(role_id)
+    INSERT INTO acetal_feedback_v4_affected_role(role_id)
     SELECT inserted.id FROM inserted
     ON CONFLICT DO NOTHING;
 
-    INSERT INTO lumira_feedback_v4_generated_role(user_id, role_id)
+    INSERT INTO acetal_feedback_v4_generated_role(user_id, role_id)
     SELECT eligible.user_id, role.id
-      FROM lumira_feedback_v4_read_users eligible
+      FROM acetal_feedback_v4_read_users eligible
       JOIN platform_role role
         ON role.code = 'migrated-feedback-read-' || replace(eligible.user_id::text, '-', '');
 
     WITH added AS (
         INSERT INTO platform_role_authority(role_id, authority)
         SELECT generated.role_id, feedback_read
-          FROM lumira_feedback_v4_generated_role generated
+          FROM acetal_feedback_v4_generated_role generated
         ON CONFLICT DO NOTHING
         RETURNING role_id
     )
-    INSERT INTO lumira_feedback_v4_affected_role(role_id)
+    INSERT INTO acetal_feedback_v4_affected_role(role_id)
     SELECT added.role_id FROM added
     ON CONFLICT DO NOTHING;
 
     WITH added AS (
         INSERT INTO platform_user_role(user_id, role_id)
         SELECT generated.user_id, generated.role_id
-          FROM lumira_feedback_v4_generated_role generated
+          FROM acetal_feedback_v4_generated_role generated
         ON CONFLICT DO NOTHING
         RETURNING user_id
     )
-    INSERT INTO lumira_feedback_v4_affected_user(user_id)
+    INSERT INTO acetal_feedback_v4_affected_user(user_id)
     SELECT added.user_id FROM added
     ON CONFLICT DO NOTHING;
 
-    INSERT INTO lumira_feedback_v4_affected_user(user_id)
+    INSERT INTO acetal_feedback_v4_affected_user(user_id)
     SELECT DISTINCT assigned.user_id
       FROM platform_user_role assigned
-      JOIN lumira_feedback_v4_affected_role affected
+      JOIN acetal_feedback_v4_affected_role affected
         ON affected.role_id = assigned.role_id
     ON CONFLICT DO NOTHING;
 
     UPDATE platform_role role
        SET version = role.version + 1
-      FROM lumira_feedback_v4_affected_role affected
+      FROM acetal_feedback_v4_affected_role affected
      WHERE affected.role_id = role.id;
 
     UPDATE platform_user account
        SET version = account.version + 1
-      FROM lumira_feedback_v4_affected_user affected
+      FROM acetal_feedback_v4_affected_user affected
      WHERE affected.user_id = account.id;
 
     -- Invalidate role previews built from any affected actor's old authority snapshot.
@@ -347,7 +347,7 @@ BEGIN
            actor_authority_digest = NULL,
            role_authority_digest = NULL,
            updated_at = CURRENT_TIMESTAMP
-      FROM lumira_feedback_v4_affected_user affected
+      FROM acetal_feedback_v4_affected_user affected
      WHERE affected.user_id = context.actor_id;
 
     INSERT INTO plugin_feedback_permission_migration(migration_key)

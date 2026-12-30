@@ -163,7 +163,7 @@ export function LocalizationPage({ canRead, canCreate, canUpdate, canDelete, can
       client.invalidateQueries({ queryKey: ["localization-locales"] }),
       client.invalidateQueries({ queryKey: ["public-localization-locales"] }),
     ]);
-    window.dispatchEvent(new Event("lumira:localization-changed"));
+    window.dispatchEvent(new Event("acetal:localization-changed"));
   };
   const openCreate = () => {
     if (!canCreate) return;

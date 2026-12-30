@@ -56,7 +56,7 @@ Use Node 24, pnpm 10.33.0 and JDK 25. Build with:
 pnpm plugins:build alipay-pay
 ```
 
-The package is written to `plugins/alipay-pay/dist/alipay-pay-1.0.5.lumira-plugin.zip`.
+The package is written to `plugins/alipay-pay/dist/alipay-pay-1.0.5.acetal-plugin.zip`.
 Import and install it through the platform plugin manager after installing
 `payment-core`.
 

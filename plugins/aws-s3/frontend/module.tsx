@@ -12,7 +12,7 @@ const meta: ObjectStorageProviderMeta = {
   endpointExtraZh: "填写 AWS S3 地域端点（不含 Bucket 名称），例如 https://s3.us-east-1.amazonaws.com 或 https://s3.ap-northeast-1.amazonaws.com。",
   endpointExtraEn: "Enter the AWS S3 regional endpoint without bucket name, e.g. https://s3.us-east-1.amazonaws.com.",
   regionPlaceholder: "us-east-1",
-  bucketPlaceholder: "my-lumira-s3-bucket",
+  bucketPlaceholder: "my-acetal-s3-bucket",
   accessKeyLabelZh: "AWS Access Key ID",
   accessKeyLabelEn: "AWS Access Key ID",
   secretKeyLabelZh: "AWS Secret Access Key",

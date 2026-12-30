@@ -4,7 +4,7 @@
   "name": "接口文档",
   "version": "1.0.0",
   "sdkVersion": "1",
-  "entryClass": "com.lumira.plugins.apidocs.LumiraPlugin",
+  "entryClass": "com.acetal.plugins.apidocs.AcetalPlugin",
   "backend": "backend/plugin.jar",
   "frontend": "frontend/plugin.js",
   "dependencies": [

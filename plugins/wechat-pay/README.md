@@ -1,6 +1,6 @@
 # WeChat Pay Native plugin
 
-`wechat-pay` is an optional Lumira payment provider plugin. It implements the payment-core `PaymentGatewayPort` with the WeChat Pay APIv3 Native pre-order, order query/close, full refund/refund query, and signed payment-notification verification. Orders, encrypted settings, idempotency, callback routing, and state transitions belong to `payment-core`.
+`wechat-pay` is an optional Acetal payment provider plugin. It implements the payment-core `PaymentGatewayPort` with the WeChat Pay APIv3 Native pre-order, order query/close, full refund/refund query, and signed payment-notification verification. Orders, encrypted settings, idempotency, callback routing, and state transitions belong to `payment-core`.
 
 The plugin uses Java's built-in HTTP and cryptography APIs and the host's Jackson runtime. It does not include a WeChat payment SDK, use a configurable API origin, follow redirects, or perform calls during plugin startup. Requests go only to `https://api.mch.weixin.qq.com`, with a three-second connection timeout, an eight-second total response deadline, and bounded response bodies.
 

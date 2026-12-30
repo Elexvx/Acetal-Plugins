@@ -4,7 +4,7 @@
   "name": "工单反馈",
   "version": "1.0.15",
   "sdkVersion": "1",
-  "entryClass": "com.lumira.platform.feedback.LumiraPlugin",
+  "entryClass": "com.acetal.platform.feedback.AcetalPlugin",
   "backend": "backend/plugin.jar",
   "frontend": "frontend/plugin.js",
   "dependencies": [

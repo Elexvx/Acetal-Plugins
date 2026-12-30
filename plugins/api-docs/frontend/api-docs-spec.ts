@@ -7,7 +7,7 @@ export type OpenApiDocument = {
 };
 
 const HTTP_METHODS = new Set(["get", "put", "post", "delete", "options", "head", "patch", "trace"]);
-export const OPENAPI_DOWNLOAD_FILENAME = "lumira-next-openapi.json";
+export const OPENAPI_DOWNLOAD_FILENAME = "acetal-openapi.json";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);

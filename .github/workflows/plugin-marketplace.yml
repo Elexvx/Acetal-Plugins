@@ -62,7 +62,7 @@ jobs:
       - name: Verify signed marketplace release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          LUMIRA_MARKETPLACE_SIGNING_PRIVATE_KEY: ${{ secrets.LUMIRA_MARKETPLACE_SIGNING_PRIVATE_KEY }}
+          ACETAL_MARKETPLACE_SIGNING_PRIVATE_KEY: ${{ secrets.ACETAL_MARKETPLACE_SIGNING_PRIVATE_KEY }}
         run: |
           set -euo pipefail
           TMP_DIR="$(mktemp -d)"
@@ -84,7 +84,7 @@ jobs:
             throw new Error(`Invalid Ed25519 signature length: ${sigBytes.length}`);
           }
 
-          const privateKeyPem = (process.env.LUMIRA_MARKETPLACE_SIGNING_PRIVATE_KEY || '').trim();
+          const privateKeyPem = (process.env.ACETAL_MARKETPLACE_SIGNING_PRIVATE_KEY || '').trim();
           if (privateKeyPem) {
             const privateKey = createPrivateKey(privateKeyPem);
             const publicKey = createPublicKey(privateKey);

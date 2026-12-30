@@ -4,7 +4,7 @@
   "name": "短信渠道配置",
   "version": "1.0.0",
   "sdkVersion": "2",
-  "entryClass": "com.lumira.plugins.smssettings.LumiraPlugin",
+  "entryClass": "com.acetal.plugins.smssettings.AcetalPlugin",
   "backend": "backend/plugin.jar",
   "frontend": "frontend/plugin.js",
   "dependencies": [
