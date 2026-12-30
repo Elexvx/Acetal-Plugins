@@ -1,0 +1,46 @@
+name: 插件 Bug 报告 (Plugin Bug Report)
+description: 反馈某个可选插件的安装、启用或运行异常
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！**安全漏洞请勿提交公开 Issue**，请参阅 [SECURITY.md](../../SECURITY.md)。
+  - type: input
+    id: plugin_id
+    attributes:
+      label: 插件 ID 与版本
+      placeholder: 例如：localization@1.0.13 / feedback@1.0.15 / wechat-pay@1.1.0
+    validations:
+      required: true
+  - type: input
+    id: host_version
+    attributes:
+      label: 宿主 Acetal 版本 / 提交哈希
+      placeholder: 例如：main (a912eca)
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述
+      description: 说明是在导入、安装、启用还是业务调用阶段出错。
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 相关日志（请先脱敏）
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已确认日志中不包含任何密钥、商户证书、Token 或真实用户隐私数据。
+          required: true

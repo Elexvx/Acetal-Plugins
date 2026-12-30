@@ -1,0 +1,20 @@
+name: 插件使用 / 开发提问 (Question)
+description: 咨询插件安装、签名校验、依赖或自定义插件开发问题
+title: "[Question]: "
+labels: ["question"]
+body:
+  - type: input
+    id: plugin_id
+    attributes:
+      label: 相关插件 ID（可选）
+      placeholder: 例如：payment-core / mfa / cluster-runtime
+  - type: textarea
+    id: question
+    attributes:
+      label: 你的问题
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: 已尝试的排查或参考资料

@@ -1,13 +1,20 @@
-# Acetal Plugins
+<h1 align="center">Acetal Plugins</h1>
 
-[![Marketplace CI](https://github.com/Elexvx/Acetal-Plugins/actions/workflows/plugin-marketplace.yml/badge.svg)](https://github.com/Elexvx/Acetal-Plugins/actions/workflows/plugin-marketplace.yml)
-[![Release](https://img.shields.io/github/v/release/Elexvx/Acetal-Plugins?label=marketplace&color=0ea5e9)](https://github.com/Elexvx/Acetal-Plugins/releases/tag/plugin-marketplace)
-![Signature](https://img.shields.io/badge/signature-Ed25519%20%2B%20SHA--256-16a34a)
-![Plugins](https://img.shields.io/badge/plugins-29%20extensions-6366f1)
+<p align="center">
+  Acetal 官方独立可选插件仓库与签名应用市场（共 29 个扩展插件）<br />
+  <code>Ed25519 + SHA-256</code> · <code>29 Extensions</code> · <code>Hot-Pluggable</code>
+</p>
 
-Acetal 官方独立可选插件仓库与签名应用市场。主系统保持微内核架构（仅内置 5 个 L0 核心控制台），其余 29 个扩展插件全部托管在本仓库，支持在 Acetal 后台按需下载、热插拔安装与依赖自动解析。
+<p align="center">
+  <a href="https://github.com/Elexvx/Acetal">Acetal 主仓库</a> ·
+  <a href="#插件目录共-29-个">插件目录</a> ·
+  <a href="#安全与防篡改机制">安全机制</a> ·
+  <a href="#宿主系统对接配置">对接配置</a> ·
+  <a href="CONTRIBUTING.md">参与贡献</a> ·
+  <a href="SECURITY.md">安全策略</a>
+</p>
 
----
+Acetal 主系统保持微内核架构（仅内置核心控制台），其余 29 个可选扩展插件全部托管在本仓库，支持在 Acetal 后台按需下载、热插拔安装与依赖自动解析。
 
 ## 插件目录（共 29 个）
 
@@ -80,8 +87,6 @@ Acetal 官方独立可选插件仓库与签名应用市场。主系统保持微�
 | [`localization`](plugins/localization) | 多语言词条维护、动态翻译与国际化管理 | 无 |
 | [`feedback`](plugins/feedback) | 用户问题反馈收集、工单跟踪与回复 | 无 |
 
----
-
 ## 安全与防篡改机制
 
 - **目录签名校验（Ed25519）**：Release 中的 `catalog.json` 附带离线签名文件 `catalog.json.sig`，Acetal 服务端拉取目录前强制使用固定公钥验签，防止中间人或仓库异常篡改目录。
@@ -109,3 +114,8 @@ acetal:
 - `plugins/` — 29 个可选扩展插件源码与清单（`plugin.json`）
 - `scripts/build-plugin-marketplace.mjs` — 生成 `catalog.json`、`catalog.json.sig` 与 Release 资产包的构建脚本
 - `.github/workflows/plugin-marketplace.yml` — 插件清单校验与线上签名 Release 完整性验证流水线
+
+## 参与贡献与社区
+
+- 贡献规范见 [CONTRIBUTING.md](CONTRIBUTING.md)，安全漏洞请遵循 [SECURITY.md](SECURITY.md) 私密上报，社区准则见 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)。
+- 宿主平台问题请前往 [`Elexvx/Acetal`](https://github.com/Elexvx/Acetal)。

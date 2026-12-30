@@ -1,0 +1,22 @@
+name: 新插件 / 功能建议 (Plugin Request)
+description: 建议新增官方可选插件或扩展现有插件能力
+title: "[Request]: "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: target
+    attributes:
+      label: 目标插件（新插件请填写建议 ID）
+      placeholder: 例如：new-plugin-id 或 aliyun-oss
+    validations:
+      required: true
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 业务场景与需求说明
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 期望接口 / 配置项 / 依赖说明

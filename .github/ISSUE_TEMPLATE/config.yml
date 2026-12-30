@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 宿主平台问题 (Elexvx/Acetal)
+    url: https://github.com/Elexvx/Acetal
+    about: 如果是 Acetal 主平台（登录、核心权限、前端壳层、Docker/数据库基线等）的问题，请前往 Acetal 主仓库。
+  - name: 安全漏洞私密报告
+    url: mailto:elexvx@elexvx.com
+    about: 请勿公开披露安全漏洞，请发送邮件至 elexvx@elexvx.com 或使用本仓库 Security 页私密报告。
